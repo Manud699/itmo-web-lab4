@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <title>Lab 4</title>
   <script type="module" th:src="@{/js/form.js}"></script>
+  <script type="module" th:src="@{/js/graph.js}"></script>
+  <script type="module" th:src="@{/js/time.js}"></script>
 </head>
 <body>
 
@@ -36,7 +38,9 @@
     <button type="submit">Check</button>
   </form>
 
-  <table>
+  <canvas id="graph"></canvas>
+
+  <table id="results-table">
     <thead>
     <tr>
       <th>X</th>
@@ -51,12 +55,15 @@
     <tr th:if="${results.isEmpty()}">
       <td colspan="6">No points checked yet</td>
     </tr>
-    <tr th:each="result : ${results}">
+    <tr th:each="result : ${results}"
+        th:data-x="${result.point.x}"
+        th:data-y="${result.point.y}"
+        th:data-hit="${result.isHit}">
       <td th:text="${result.point.x}">0</td>
       <td th:text="${result.point.y}">0</td>
       <td th:text="${result.point.r}">2</td>
       <td th:text="${result.isHit} ? 'Hit' : 'Miss'">Hit</td>
-      <td th:text="${result.checkedAt}">2026-01-01T00:00:00Z</td>
+      <td><time th:datetime="${result.checkedAt}" th:text="${result.checkedAt}">2026-01-01T00:00:00Z</time></td>
       <td th:text="${result.executionTimeNanos}">0</td>
     </tr>
     </tbody>
