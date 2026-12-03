@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab 4</title>
+</head>
+<body>
+
+<header>
+  <h1>Avendaño Carlos</h1>
+  <p>Group P3217 · Variant 4939</p>
+</header>
+
+<main>
+  <form th:action="@{/check}" method="get">
+    <label>
+      X (-3 … 3):
+      <input type="text" name="x" required>
+    </label>
+
+    <label>
+      Y:
+      <select name="y" required>
+        <option th:each="value : ${#numbers.sequence(-3, 5)}"
+                th:value="${value}" th:text="${value}">0</option>
+      </select>
+    </label>
+
+    <label>
+      R (2 … 5):
+      <input type="text" name="r" required>
+    </label>
+
+    <button type="submit">Check</button>
+  </form>
+
+  <table>
+    <thead>
+    <tr>
+      <th>X</th>
+      <th>Y</th>
+      <th>R</th>
+      <th>Result</th>
+      <th>Checked at</th>
+      <th>Execution time (ns)</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${results.isEmpty()}">
+      <td colspan="6">No points checked yet</td>
+    </tr>
+    <tr th:each="result : ${results}">
+      <td th:text="${result.point.x}">0</td>
+      <td th:text="${result.point.y}">0</td>
+      <td th:text="${result.point.r}">2</td>
+      <td th:text="${result.isHit} ? 'Hit' : 'Miss'">Hit</td>
+      <td th:text="${result.checkedAt}">2026-01-01T00:00:00Z</td>
+      <td th:text="${result.executionTimeNanos}">0</td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+
+</body>
+</html>
