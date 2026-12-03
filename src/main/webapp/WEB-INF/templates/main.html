@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Lab 4</title>
+  <script type="module" th:src="@{/js/form.js}"></script>
 </head>
 <body>
 
@@ -12,7 +13,8 @@
 </header>
 
 <main>
-  <form th:action="@{/check}" method="get">
+  <p id="form-error" role="status"></p>
+  <form id="point-form" th:action="@{/check}" method="get" novalidate>
     <label>
       X (-3 … 3):
       <input type="text" name="x" required>
