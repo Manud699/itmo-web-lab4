@@ -19,7 +19,7 @@
       <form id="point-form" th:action="@{/check}" method="get" novalidate>
         <div class="field">
           <label class="label-title" for="input-x">Change x*</label>
-          <input type="text" id="input-x" name="x" placeholder="-3 ... 3" maxlength="15" autocomplete="off" required>
+          <input type="text" id="input-x" name="x" placeholder="-3 ... 3" th:value="${lastPoint?.x}" maxlength="15" autocomplete="off" required>
         </div>
 
         <div class="field-row">
@@ -27,12 +27,12 @@
             <label class="label-title" for="input-y">Change y*</label>
             <select id="input-y" name="y" required>
               <option th:each="value : ${#numbers.sequence(-3, 5)}"
-                      th:value="${value}" th:text="${value}">0</option>
+                      th:value="${value}" th:text="${value}" th:selected="${lastPoint != null and value == lastPoint.y}">0</option>
             </select>
           </div>
           <div class="field">
             <label class="label-title" for="input-r">Change r*</label>
-            <input type="text" id="input-r" name="r" placeholder="2 ... 5" maxlength="15" autocomplete="off" required>
+            <input type="text" id="input-r" name="r" placeholder="2 ... 5" th:value="${lastPoint?.r}" maxlength="15" autocomplete="off" required>
           </div>
         </div>
 

@@ -17,6 +17,7 @@ public class MainController {
     @GetMapping("/")
     public String showMainPage(Model model) {
         model.addAttribute("results", service.getResults());
+        model.addAttribute("lastPoint", service.getLastPoint());
         return "main";
     }
 }

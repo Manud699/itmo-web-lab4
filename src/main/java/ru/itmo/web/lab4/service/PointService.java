@@ -49,4 +49,10 @@ public class PointService {
         long hits = results.stream().filter(Result::isHit).count();
         return new Statistics(results.size(), hits, results.size() - hits, repository.getLastClearedAt());
     }
+
+    public Point getLastPoint() {
+        List<Result> results = repository.findAll();
+        return results.isEmpty() ? null : results.get(results.size() - 1).point();
+    }
+
 }
