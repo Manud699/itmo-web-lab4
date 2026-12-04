@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 4 · Statistics</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <script type="module" th:src="@{/js/time.js}"></script>
+</head>
+<body>
+
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="single">
+  <section class="card">
+    <div class="section-head">
+      <h2>Statistics</h2>
+    </div>
+    <dl class="stats-grid">
+      <div class="stat">
+        <dt>Total points</dt>
+        <dd th:text="${stats.total}">0</dd>
+      </div>
+      <div class="stat">
+        <dt>Hits</dt>
+        <dd class="hit" th:text="${stats.hits}">0</dd>
+      </div>
+      <div class="stat">
+        <dt>Misses</dt>
+        <dd class="miss" th:text="${stats.misses}">0</dd>
+      </div>
+      <div class="stat">
+        <dt>Last cleared</dt>
+        <dd>
+          <time th:if="${stats.lastClearedAt != null}"
+                th:datetime="${stats.lastClearedAt}"
+                th:text="${stats.lastClearedAt}">2026-01-01T00:00:00Z</time>
+          <span th:unless="${stats.lastClearedAt != null}">Never</span>
+        </dd>
+      </div>
+    </dl>
+  </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+
+</body>
+</html>
