@@ -6,6 +6,7 @@
   <title>Lab 4 · Statistics</title>
   <link rel="stylesheet" th:href="@{/css/style.css}">
   <script type="module" th:src="@{/js/time.js}"></script>
+  <script type="module" th:src="@{/js/history.js}"></script>
 </head>
 <body>
 
@@ -15,7 +16,13 @@
   <section class="card">
     <div class="section-head">
       <h2>Statistics</h2>
+      <button type="button" id="clear-button" class="danger" th:data-url="@{/points}">
+        <span class="Button-label">clear</span>
+      </button>
     </div>
+
+    <p id="clear-error" class="error" role="status"></p>
+
     <dl class="stats-grid">
       <div class="stat">
         <dt>Total points</dt>
@@ -39,6 +46,15 @@
         </dd>
       </div>
     </dl>
+
+    <dialog id="clear-dialog" class="modal">
+      <h2>Clear all points?</h2>
+      <p>This removes every checked point. It cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-clear" class="secondary">cancel</button>
+        <button type="button" id="confirm-clear" class="danger">clear</button>
+      </div>
+    </dialog>
   </section>
 </main>
 
