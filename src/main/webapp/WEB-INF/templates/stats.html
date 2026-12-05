@@ -7,6 +7,7 @@
   <link rel="stylesheet" th:href="@{/css/style.css}">
   <script type="module" th:src="@{/js/time.js}"></script>
   <script type="module" th:src="@{/js/history.js}"></script>
+  <script type="module" th:src="@{/js/stats.js}"></script>
 </head>
 <body>
 
@@ -23,22 +24,22 @@
 
     <p id="clear-error" class="error" role="status"></p>
 
-    <dl class="stats-grid">
+    <dl class="stats-grid" id="stats" th:data-stream-url="@{/stats/stream}">
       <div class="stat">
         <dt>Total points</dt>
-        <dd th:text="${stats.total}">0</dd>
+        <dd id="stat-total" th:text="${stats.total}">0</dd>
       </div>
       <div class="stat">
         <dt>Hits</dt>
-        <dd class="hit" th:text="${stats.hits}">0</dd>
+        <dd id="stat-hits" class="hit" th:text="${stats.hits}">0</dd>
       </div>
       <div class="stat">
         <dt>Misses</dt>
-        <dd class="miss" th:text="${stats.misses}">0</dd>
+        <dd id="stat-misses" class="miss" th:text="${stats.misses}">0</dd>
       </div>
       <div class="stat">
         <dt>Last cleared</dt>
-        <dd>
+        <dd id="stat-last-cleared">
           <time th:if="${stats.lastClearedAt != null}"
                 th:datetime="${stats.lastClearedAt}"
                 th:text="${stats.lastClearedAt}">2026-01-01T00:00:00Z</time>

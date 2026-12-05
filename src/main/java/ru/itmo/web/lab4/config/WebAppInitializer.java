@@ -17,6 +17,7 @@ public class WebAppInitializer implements WebApplicationInitializer {
         DispatcherServlet dispatcherServlet = new DispatcherServlet(context);
         ServletRegistration.Dynamic registration = servletContext.addServlet("dispatcher", dispatcherServlet);
         registration.setLoadOnStartup(1);
+        registration.setAsyncSupported(true);
         registration.addMapping("/");
     }
 }

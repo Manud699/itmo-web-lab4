@@ -20,11 +20,14 @@ public class PointService {
     private final PointValidator validator;
     private final AreaChecker areaChecker;
     private final ResultRepository repository;
+    private final StatsSubscriptions subscriptions;
 
-    public PointService(PointValidator validator, AreaChecker areaChecker, ResultRepository repository) {
+    public PointService(PointValidator validator, AreaChecker areaChecker, ResultRepository repository,
+                        StatsSubscriptions subscriptions) {
         this.validator = validator;
         this.areaChecker = areaChecker;
         this.repository = repository;
+        this.subscriptions = subscriptions;
     }
 
     public Result check(String rawX, String rawY, String rawR) {
@@ -33,6 +36,7 @@ public class PointService {
         boolean hit = areaChecker.isHit(point);
         Result result = new Result(point, hit, Instant.now(), System.nanoTime() - start);
         repository.add(result);
+        subscriptions.publish(getStatistics());
         return result;
     }
 
@@ -42,6 +46,7 @@ public class PointService {
 
     public void clearResults() {
         repository.clear();
+        subscriptions.publish(getStatistics());
     }
 
     public Statistics getStatistics() {
