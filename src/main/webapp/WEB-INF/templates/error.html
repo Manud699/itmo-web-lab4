@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 4: invalid request</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<main class="single">
+  <section class="card">
+    <div class="section-head">
+      <h2>Invalid request</h2>
+    </div>
+    <p class="error" th:text="${message}">error message</p>
+    <p class="back-link"><a th:href="@{/}">Back to the form</a></p>
+  </section>
+</main>
+
+</body>
+</html>

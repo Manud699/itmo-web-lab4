@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header class="header-info" th:fragment="header">
+  <div class="header-title">
+    <span class="header-subtitle">Web Programming · Lab 4</span>
+    <h1>Carlos Manuel Avendaño Duran</h1>
+  </div>
+  <nav class="header-nav">
+    <a th:href="@{/}">Graph</a>
+    <a th:href="@{/stats}">Statistics</a>
+  </nav>
+  <div class="header-badges">
+    <span class="badge"><span class="badge-key">Group</span><span class="badge-value">P3217</span></span>
+    <span class="badge"><span class="badge-key">Variant</span><span class="badge-value">4939</span></span>
+  </div>
+</header>
+
+<footer class="footer-info" th:fragment="footer">
+  <p>Lab 4 - Web Programming. Spring Web MVC and Thymeleaf.</p>
+</footer>
+
+</body>
+</html>

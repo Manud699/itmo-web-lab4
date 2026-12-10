@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 4</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <script type="module" th:src="@{/js/form.js}"></script>
+  <script type="module" th:src="@{/js/graph.js}"></script>
+  <script type="module" th:src="@{/js/time.js}"></script>
+</head>
+<body>
+
+<header th:replace="~{fragments :: header}"></header>
+
+<main>
+  <div id="left-panel">
+    <section class="card form-section">
+      <form id="point-form" th:action="@{/check}" method="get" novalidate>
+        <div class="field">
+          <label class="label-title" for="input-x">Change x*</label>
+          <input type="text" id="input-x" name="x" placeholder="-3 ... 3" th:value="${lastPoint?.x}" maxlength="15" autocomplete="off" required>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="label-title" for="input-y">Change y*</label>
+            <select id="input-y" name="y" required>
+              <option th:each="value : ${#numbers.sequence(-3, 5)}"
+                      th:value="${value}" th:text="${value}" th:selected="${lastPoint != null and value == lastPoint.y}">0</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label-title" for="input-r">Change r*</label>
+            <input type="text" id="input-r" name="r" placeholder="2 ... 5" th:value="${lastPoint?.r}" maxlength="15" autocomplete="off" required>
+          </div>
+        </div>
+
+        <p id="form-error" class="error" role="status"></p>
+
+        <button type="submit"><span class="Button-label">check</span></button>
+      </form>
+    </section>
+
+    <section class="card results-section">
+      <div class="section-head">
+        <h2>Results</h2>
+      </div>
+      <div class="table-wrap">
+        <table id="results-table" class="data-table">
+          <thead>
+          <tr>
+            <th scope="col">X</th>
+            <th scope="col">Y</th>
+            <th scope="col">R</th>
+            <th scope="col">Time</th>
+            <th scope="col">Exec time (ns)</th>
+            <th scope="col">Result</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="result : ${results}"
+              th:data-x="${result.point.x}"
+              th:data-y="${result.point.y}"
+              th:data-hit="${result.isHit}">
+            <td th:text="${result.point.x}">0</td>
+            <td th:text="${result.point.y}">0</td>
+            <td th:text="${result.point.r}">2</td>
+            <td><time th:datetime="${result.checkedAt}" th:text="${result.checkedAt}">2026-01-01T00:00:00Z</time></td>
+            <td th:text="${result.executionTimeNanos}">0</td>
+            <td th:class="${result.isHit} ? 'hit' : 'miss'"
+                th:text="${result.isHit} ? 'Hit' : 'Miss'">Hit</td>
+          </tr>
+          <tr th:if="${results.isEmpty()}">
+            <td colspan="6">No points checked yet</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="right-panel">
+    <section class="card canvas-card">
+      <canvas id="graph"></canvas>
+    </section>
+  </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+
+</body>
+</html>
